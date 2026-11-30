@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#415D6E">
+<meta name="mpf-version" content="{{version}}">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>
+  // Preferencias de accesibilidad antes del primer pintado para evitar parpadeos.
+  (function () {
+    try {
+      var d = document.documentElement, p = JSON.parse(localStorage.getItem('mp-a11y') || '{}');
+      if (p.scale) d.style.setProperty('--scale', p.scale);
+      if (p.contrast) d.dataset.contrast = 'high';
+      if (p.easy) d.dataset.easy = 'on';
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body data-page="{{page}}">
+{{icons}}
+<a class="skip" href="#main">Saltar al contenido</a>
+{{header}}
+{{main}}
+{{footer}}
+<script>
+  // Modo revisión (comentarios en vivo) sobre el hub compartido. Clave pública por diseño:
+  // el acceso real lo controla el código de sesión, que no está en este repositorio.
+  window.RV_REVIEW = {
+    url: 'https://ltdalwjcsfkjlmuxhlcy.supabase.co',
+    key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0ZGFsd2pjc2ZramxtdXhobGN5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwNzIwMzIsImV4cCI6MjEwNzY0ODAzMn0.yJmrCJyB361EsYVmhYfO0u8m7e_Vuk79TVHvesQKS94',
+    site: 'mpf-san-juan-v4',
+    name: 'Maqueta v3 del sitio del Ministerio Público de San Juan',
+    csv: 'https://ltdalwjcsfkjlmuxhlcy.supabase.co/functions/v1/rv-csv',
+    sheet: '{{sheet}}',
+    kinds: ['gusta', 'no_gusta', 'falta', 'corregir', 'pregunta', 'idea'],
+    accent: '#C5BBAD',
+    font: "'Red Hat Display', sans-serif",
+    titles: { 'Ministerio Público de San Juan': 'Inicio' }
+  };
+</script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/review.js" defer></script>
+{{scripts}}
+</body>
+</html>

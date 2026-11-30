@@ -1,0 +1,50 @@
+<div class="proto-strip" role="note">
+  <div class="container"><strong>Maqueta de trabajo · versión 4.</strong> No es el sitio oficial. Los nombres, teléfonos y correos que envió el Ministerio se publican en el sitio definitivo. <a href="maqueta.html">Sobre esta maqueta</a></div>
+</div>
+<div class="topbar" role="region" aria-label="Ayuda urgente y accesibilidad">
+  <div class="container topbar-in">
+    <div class="topbar-help">
+      <a class="t-911" href="tel:911"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>¿Estás en peligro? Llamá al <strong>911</strong></a>
+      <a class="t-line" href="tel:144">Violencia de género <strong>144</strong></a>
+      <a class="t-line" href="tel:102">Niñez y adolescencia <strong>102</strong></a>
+    </div>
+    <div class="topbar-tools">
+      <button type="button" class="tool" data-a11y="smaller" aria-label="Disminuir el tamaño del texto">A−</button>
+      <button type="button" class="tool" data-a11y="bigger" aria-label="Aumentar el tamaño del texto">A+</button>
+      <button type="button" class="tool" data-a11y="contrast" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-contrast"/></svg><span>Alto contraste</span></button>
+      <button type="button" class="tool" data-a11y="easy" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-easy"/></svg><span>Lectura fácil</span></button>
+      <a class="quick-exit" href="https://www.google.com.ar" data-quick-exit><svg class="ic" aria-hidden="true"><use href="#i-exit"/></svg>Salida rápida</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" data-header>
+  <div class="container header-in">
+    <a class="brand" href="index.html" aria-label="Ministerio Público de San Juan, ir al inicio"><img src="assets/img/logo-horizontal.svg" alt="" width="170" height="62"></a>
+    <nav class="main-nav" aria-label="Navegación principal"><ul class="nav-list">
+{{nav}}
+    </ul></nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" data-open-search aria-label="Buscar en el sitio"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
+      <a class="btn btn-sand btn-sm btn-cta" href="donde-acudir.html">Quiero denunciar</a>
+      <button type="button" class="icon-btn menu-btn" data-open-menu aria-expanded="false" aria-controls="drawer" aria-label="Abrir el menú"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-scrim" data-close-menu></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menú">
+    <div class="drawer-head"><span class="h4">Menú</span><button type="button" class="icon-btn" data-close-menu aria-label="Cerrar el menú"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <ul class="drawer-list"><li><a class="drawer-link" href="index.html">Inicio</a></li>
+{{navMobile}}
+<li><a class="drawer-link" href="sedes.html">Sedes por departamento</a></li>
+    </ul>
+    <a class="btn btn-sand" href="donde-acudir.html">Quiero denunciar</a>
+  </div>
+</div>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-scrim" data-close-search></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Buscar en el sitio">
+    <div class="cmdk-row"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input class="cmdk-input" id="cmdk-input" type="search" autocomplete="off" placeholder="Contanos con tus palabras qué necesitás" aria-label="Buscar" aria-controls="cmdk-list"></div>
+    <ul class="cmdk-list" id="cmdk-list"></ul>
+  </div>
+</div>

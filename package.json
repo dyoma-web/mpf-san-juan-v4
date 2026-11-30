@@ -1,0 +1,9 @@
+{
+  "name": "mp-san-juan-maqueta",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Maqueta v4 del sitio web del Ministerio Público de San Juan",
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "preview": "node build.mjs && npx --yes serve dist" },
+  "engines": { "node": ">=18" }
+}

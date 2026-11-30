@@ -1,0 +1,8 @@
+dist/
+node_modules/
+.DS_Store
+Thumbs.db
+*.local.*
+
+# Exportaciones de comentarios y registros de trabajo (no se publican)
+revision/

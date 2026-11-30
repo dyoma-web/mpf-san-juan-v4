@@ -1,0 +1,56 @@
+---
+title: Unidades Fiscales
+description: Buscá la Unidad Fiscal que corresponde por tipo de delito, temática o necesidad.
+active: ufi
+scripts: ufis.js
+---
+<main id="main">
+<section class="band band-blue texture">
+  <div class="container band-in">
+    <nav class="crumbs" aria-label="Ruta de navegación"><a href="index.html">Inicio</a><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg><span aria-current="page">Unidades Fiscales</span></nav>
+    <h1 class="h1 on-blue">Unidades Fiscales</h1>
+    <p class="lead on-blue">Equipos especializados según el tipo de delito, con guardia las 24 horas, todos los días del año.</p>
+    <form class="ask-box" role="search" style="margin:6px 0 0;background:#fff;max-width:640px" data-ufi-form>
+      <label for="q-ufi" class="sr-only">Buscá por tipo de delito o necesidad</label>
+      <input id="q-ufi" type="search" placeholder="Buscá por delito o necesidad: estafa, grooming, amenazas" autocomplete="off">
+      <span class="btn btn-primary btn-sm" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span>
+    </form>
+  </div>
+  <div class="guarda" aria-hidden="true"></div>
+</section>
+<section class="section-sm">
+  <div class="container stack-lg">
+    <p class="muted" data-ufi-count aria-live="polite"></p>
+    <div class="grid grid-3">
+<!--UFI_CARDS-->
+    </div>
+    <p class="notice" data-ufi-empty hidden><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>No encontramos una unidad con esas palabras. Probá con <a href="donde-acudir.html">¿Dónde acudo?</a></span></p>
+  </div>
+</section>
+<section class="section-sm bg-soft" id="uat">
+  <div class="container stack-lg">
+    <div class="stack"><span class="eyebrow">Apoyo operativo de todas las Unidades Fiscales</span><h2 class="h2">Unidad de Abordaje Territorial (UAT)</h2><p class="lead" style="color:var(--azul)">La puerta de entrada al sistema acusatorio</p>
+      <p>La UAT es la unidad del Ministerio Público Fiscal que recibe <strong>todos los hechos con apariencia de delito</strong> que conoce la Policía en la Primera Circunscripción Judicial. Desde ese primer momento, la investigación queda bajo la dirección del Ministerio Público. Funciona las 24 horas, los 365 días del año.</p>
+      <div class="grid grid-2">
+        <div class="card"><h3 class="h4">Un equipo jurídico</h3><p class="small muted">Ayudantes fiscales que reciben cada caso, hacen el primer análisis y se comunican con el fiscal de turno.</p></div>
+        <div class="card"><h3 class="h4">Un equipo operativo</h3><p class="small muted">Personal policial que recibe los llamados y registra la información.</p></div>
+      </div>
+    </div>
+    <div class="stack">
+      <h3 class="h3">¿Cómo funciona?</h3>
+      <ol class="vline">
+        <li><span class="drop"><span>1</span></span><b>La Policía informa el hecho.</b> Cada vez que toma conocimiento de un posible delito, lo comunica a la UAT por el canal interno entre la Policía y el Ministerio Público. El llamado queda registrado con fecha y hora, lugar y qué pasó.</li>
+        <li><span class="drop"><span>2</span></span><b>Se hace un primer análisis.</b> Un ayudante fiscal de turno analiza si se trata de un posible delito, de qué tipo y qué Unidad Fiscal debe investigarlo.</li>
+        <li><span class="drop"><span>3</span></span><b>El fiscal de turno define las medidas.</b> El ayudante fiscal transmite esas directivas a la Policía, siguiendo los protocolos de cada Unidad Fiscal, y se abre el legajo de investigación.</li>
+        <li><span class="drop"><span>4</span></span><b>Si hay una persona aprehendida o el caso es grave, un ayudante fiscal va al lugar.</b> Allí actúa en comunicación permanente con el fiscal de turno, que decide cómo sigue la investigación.</li>
+      </ol>
+      <div class="notice"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Si sos testigo o víctima de un delito, llamá al 911 o acercate a la comisaría más cercana.</strong></p></div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card stack-sm"><h3 class="h3">¿Qué hace en el lugar del hecho?</h3><ul class="checks small"><li>Evalúa la situación y la informa al fiscal de turno.</li><li>Transmite a la Policía las indicaciones para preservar la escena, reunir las pruebas e identificar testigos.</li><li>Supervisa que las actas se hagan de forma completa.</li><li>Asegura la <strong>cadena de custodia</strong>: que las pruebas se conserven sin alteraciones y mantengan su validez ante la Justicia.</li><li>Informa a la persona aprehendida sobre su situación y sus derechos.</li></ul></div>
+      <div class="card stack-sm"><h3 class="h3">¿Por qué es importante?</h3><p class="small muted">Los primeros minutos de una investigación son decisivos: las pruebas se deterioran, los testigos se dispersan y los rastros desaparecen. La UAT permite dirigir la investigación desde el primer instante, con:</p><ul class="checks small"><li>criterios iguales para todos los casos,</li><li>registro de cada actuación,</li><li>respeto por los derechos de víctimas y personas imputadas, e</li><li>información confiable para elaborar estadísticas.</li></ul></div>
+    </div>
+    <p class="small muted">La UAT cuenta con un Manual de Funcionamiento, aprobado por la <a href="institucional.html#resoluciones">Resolución General FG N.° 18/2026</a>, de cumplimiento obligatorio para sus integrantes y para el personal policial que colabora en las investigaciones.</p>
+  </div>
+</section>
+</main>
