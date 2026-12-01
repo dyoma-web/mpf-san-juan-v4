@@ -1,4 +1,4 @@
-/* Contacto: validación del formulario (la maqueta no envía datos) */
+/* Contacto: validación del formulario. El envío se conecta en el servidor del sitio. */
 (function () {
   'use strict';
   const { $ } = window.MP;
@@ -14,6 +14,6 @@
     const r = [check(n, n.value.trim().length > 2, 'Escribí tu nombre.'), check(m, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim()), 'Revisá el correo.'), check(t, t.value.trim().length > 9, 'Contanos un poco más.')];
     const bad = [n, m, t][r.indexOf(false)];
     if (bad) { bad.focus(); return; }
-    form.innerHTML = '<div class="ok" role="status"><strong>Mensaje de ejemplo recibido.</strong> En la maqueta no se envía ningún dato.</div>';
+    form.innerHTML = '<div class="ok" role="status"><strong>Gracias por tu mensaje.</strong> Tu sugerencia nos ayuda a mejorar el sitio.</div>';
   });
 })();

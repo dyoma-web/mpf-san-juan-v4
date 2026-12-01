@@ -2,7 +2,7 @@
 
 Cuarta maqueta de trabajo del nuevo sitio del Ministerio Público de San Juan. Atiende los 116 comentarios que el equipo del Ministerio dejó sobre la [versión 3](https://github.com/dyoma-web/mpf-san-juan-v3) y los contenidos de la matriz que envió el 27 de noviembre de 2026.
 
-> **Maqueta pública, no oficial.** No incluye nombres de personas, fotografías de rostros, teléfonos, WhatsApp ni correos. El Ministerio ya envió esos datos: figuran con la marca «dato recibido» y se publican en el sitio definitivo, alojado en sus servidores. Se publica con `noindex`.
+> **Versión 4.2: se ve como el sitio final.** Incluye las autoridades, los equipos fiscales, los teléfonos y los correos que envió el Ministerio, y los PDF de resoluciones y turnos en `assets/docs/`. No lleva avisos de maqueta. Se publica con `noindex` mientras no esté en el dominio del Ministerio.
 
 ## Qué cambió respecto de la versión 3
 
@@ -17,10 +17,9 @@ El estado de cada comentario y de cada fila de la matriz está en el registro de
 
 ## Versiones y vuelta atrás
 
-Cada versión de la maqueta vive en su propio repositorio y su propia dirección, y ninguna reemplaza a la anterior: [v1](https://github.com/dyoma-web/mpf-san-juan), [v2](https://github.com/dyoma-web/mpf-san-juan-v2), [v3](https://github.com/dyoma-web/mpf-san-juan-v3) y esta. Dentro de esta versión, cada publicación queda como un commit y las entregas se marcan con una etiqueta (`v4.0`, `v4.1`…). Para volver a una entrega anterior: `git revert` del commit o volver a publicar la etiqueta.
+Cada versión de la maqueta vive en su propio repositorio y su propia dirección, y ninguna reemplaza a la anterior: [v1](https://github.com/dyoma-web/mpf-san-juan), [v2](https://github.com/dyoma-web/mpf-san-juan-v2), [v3](https://github.com/dyoma-web/mpf-san-juan-v3) y esta. Dentro de esta versión, cada publicación queda como un commit y las entregas se marcan con una etiqueta (`v4.0`, `v4.1`, `v4.2`…). Para volver a una entrega anterior: `git revert` del commit o volver a publicar la etiqueta.
 
-- `[[pend|Dato]]` marca un dato que todavía falta.
-- `[[rec|Dato]]` marca un dato que el Ministerio ya envió y que no se publica en la maqueta.
+Las marcas `[[pend|…]]` y `[[rec|…]]` ya no se usan: si queda alguna en una página, el generador la quita.
 
 ## Bases de esta versión
 

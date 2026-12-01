@@ -91,7 +91,7 @@
     ['Historia institucional', 'De los expedientes a la oralidad', 'institucional.html#historia', 'historia reforma'],
     ['Resoluciones', 'Explicadas en lenguaje claro', 'institucional.html#resoluciones', 'resolucion fiscalia general creacion ufi'],
     ['Marco normativo', 'Constitución y leyes', 'institucional.html#normativa', 'ley constitucion normativa codigo'],
-    ['Dictámenes, jurisprudencia y doctrina', 'Repositorio de documentos', 'documentos.html', 'resoluciones dictamen jurisprudencia doctrina fallo sentencia resolucion abogado recurso protocolo'],
+    ['Resoluciones y protocolos', 'Documentos de Fiscalía General', 'documentos.html', 'resoluciones resolucion protocolo documento pdf tortura flagrancia'],
     ['Soluciones alternativas', 'No son impunidad', 'soluciones-alternativas.html', 'probation suspension juicio prueba abreviado conciliacion condena condicional acuerdo alternativa'],
     ['¿Denuncia o solicitud de protección?', 'Dos caminos distintos', 'ciudadania.html#denuncia-proteccion', 'proteccion medida perimetral restriccion exclusion hogar denuncia'],
     ['¿Puedo ir a una audiencia?', 'Audiencias y confidencialidad', 'ciudadania.html#audiencias', 'audiencia juicio publica agenda'],
@@ -142,11 +142,11 @@
     secs.forEach((s) => io.observe(s));
   }
 
-  /* Acciones sin destino real en la maqueta */
+  /* Acciones informativas */
   document.addEventListener('click', (e) => {
     const d = e.target.closest('[data-demo]');
     if (!d) return;
-    e.preventDefault(); toast(d.dataset.demo || 'Disponible en la versión final');
+    e.preventDefault(); toast(d.dataset.demo || 'No disponible por el momento');
   });
 })();
 

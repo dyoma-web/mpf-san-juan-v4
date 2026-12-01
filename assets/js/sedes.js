@@ -23,7 +23,7 @@
     out.innerHTML = `<div class="stack">
       <div class="card card-blue texture stack-sm"><span class="eyebrow">${d}</span><h2 class="h2 on-blue">${n ? 'Te atienden en Jáchal' + (d === 'Iglesia' ? ' o en el Juzgado de Paz de Iglesia' : '') : 'Te atienden las sedes de la Ciudad de San Juan'}</h2>
         <p class="on-blue">${ic('shield')} También podés denunciar en la comisaría de ${d}, las 24 horas: debe comunicarlo a la fiscalía de turno.</p></div>
-      ${LEJOS.includes(d) ? `<div class="notice">${ic('compass')}<p class="small"><strong>Departamento alejado de la sede:</strong> antes de viajar, consultá los canales a distancia y el calendario de visitas. Estos datos se integrarán cuando el sitio quede alojado en los servidores del Ministerio.</p></div>` : ''}
+      ${LEJOS.includes(d) ? `<div class="notice">${ic('compass')}<p class="small"><strong>Departamento alejado de la sede:</strong> antes de viajar, consultá los canales a distancia y el calendario de visitas.</p></div>` : ''}
       <div class="grid grid-3">${sedes}</div></div>`;
   }
   grid.addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (b) show(b.dataset.d); });

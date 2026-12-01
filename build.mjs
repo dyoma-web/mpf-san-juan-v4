@@ -47,15 +47,9 @@ function parse(raw, file) {
 }
 const fill = (tpl, vars) => tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? vars[k] : ''));
 
-// [[pend]] o [[pend|Teléfono]]: dato que todavía falta.
-// [[rec|Teléfono]]: dato que el Ministerio ya envió. No se publica en esta maqueta pública:
-// se carga en el sitio definitivo, alojado en los servidores del Ministerio.
+// Limpieza de seguridad: ninguna marca de dato pendiente llega al sitio publicado.
 function pend(html) {
-  return html
-    .replace(/\[\[rec\|([^\]]+)\]\]/g, (_, label) =>
-      `<span class="pend rec" title="El Ministerio ya envió este dato. Se publica en el sitio definitivo, no en esta maqueta pública."><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${label}: dato recibido, se publica en el sitio definitivo</span>`)
-    .replace(/\[\[pend(?:\|([^\]]+))?\]\]/g, (_, label) =>
-      `<span class="pend" title="Este dato se integrará cuando el sitio quede alojado en los servidores del Ministerio."><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>${label ? label + ': s' : 'S'}e integra al alojar el sitio en el MP</span>`);
+  return html.replace(/<p>\s*\[\[(?:rec|pend)[^\]]*\]\]\s*<\/p>/g, '').replace(/\[\[(?:rec|pend)[^\]]*\]\]/g, '');
 }
 const video = (id, titulo) => `<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${titulo}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
 const mapa = (dir) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dir + ', San Juan, Argentina')}`;
@@ -97,7 +91,10 @@ function ufiPage(u) {
   const faq = u.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}<svg class="ic" aria-hidden="true"><use href="#i-chev-down"/></svg></summary><p>${a}</p></details>`).join('');
   const others = UFIS.filter((x) => x.slug !== u.slug).slice(0, 3).map((x) => `<a class="card card-link" href="ufi-${x.slug}.html"><span class="tag">${x.corto}</span><span class="h4">${x.resumen}</span></a>`).join('');
   const svc = u.servicios;
-  const docs = u.docs.map((d) => `<li>${d} <span class="xsmall muted">· [[pend|Documento]]</span></li>`).join('');
+  const docs = u.docs.map(([d, f]) => `<li><a href="assets/docs/${f}" target="_blank" rel="noopener">${d}</a> <span class="xsmall muted">· PDF</span></li>`).join('');
+  const tel = (n) => `<a href="tel:+54${n.replace(/\D/g, '').replace(/^0/, '')}">${n}</a>`;
+  const contacto = u.tels.map(([t, n]) => `<p class="small"><strong>${t}:</strong> ${tel(n)}</p>`).join('') + `<p class="small"><a href="mailto:${u.correo}">${u.correo}</a></p>`;
+  const nombres = (t, a) => a.length ? `<h3 class="small" style="margin-top:6px"><strong>${t}</strong></h3><ul class="checks small">${a.map((x) => `<li>${x}</li>`).join('')}</ul>` : '';
   const sedes = (u.sedes || [u.sede]).map((d) => `<p class="on-blue">${d}<br><a class="on-blue small" href="${mapa(d.replace(/\s*\(.*?\)/g, ''))}" target="_blank" rel="noopener">Ver en el mapa</a></p>`).join('');
   return `<main id="main">
 <section class="band band-blue texture">
@@ -118,16 +115,16 @@ function ufiPage(u) {
     ${sections}
     <section class="stack"><h2 class="h3">Para todas las personas</h2><p class="small muted">Servicios comunes a todo el Ministerio Público.</p><div class="svc">${TRANSVERSALES.map(svcItem).join('')}</div></section>
     ${u.video ? `<section class="card stack-sm"><h2 class="h3">Cómo funciona la Unidad, en video</h2>${video(u.video, 'Video de la ' + u.corto)}</section>` : ''}
-    <section class="stack" id="preguntas"><h2 class="h3">Preguntas frecuentes</h2><div class="faq">${faq}</div><p class="xsmall muted">Las preguntas se completarán con las consultas reales que recibe la Unidad.</p></section>
+    <section class="stack" id="preguntas"><h2 class="h3">Preguntas frecuentes</h2><div class="faq">${faq}</div></section>
     ${u.docs.length ? `<section class="card" id="documentos"><h2 class="h3">Documentos y protocolos</h2><ul class="checks">${docs}</ul><a class="link-arrow" href="documentos.html">Ir al repositorio de documentos<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></section>` : ''}
   </div>
   <aside class="ficha-side stack" id="contacto">
     <div class="card card-blue texture stack-sm"><h2 class="h4 on-blue">Dónde funciona</h2>${sedes}
       <p class="tag-line"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>${u.horario}</p></div>
     <div class="card stack-sm"><h2 class="h4">Quiénes intervienen</h2><p class="small muted">${u.quienes}</p></div>
-    <div class="card stack-sm"><h2 class="h4">Contacto</h2><p>[[rec|Teléfonos]]</p><p>[[rec|Correo]]</p><p>[[rec|Fiscales coordinadores]]</p><p>[[pend|Accesibilidad de la sede]]</p></div>
+    <div class="card stack-sm"><h2 class="h4">Contacto</h2>${contacto}</div>
+    <div class="card stack-sm"><h2 class="h4">Equipo fiscal</h2>${nombres('Fiscales coordinadores', u.coordinadores)}${nombres(u.coordinadores.length ? 'Fiscales del caso' : 'Fiscales', u.fiscales)}</div>
     <div class="card stack-sm"><h2 class="h4">Emergencias</h2><p class="small muted">Si estás en peligro ahora, no esperes.</p><a class="btn btn-primary btn-sm" href="tel:911"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Llamá al 911</a></div>
-    <p class="xsmall muted">Contenido a cargo de la Unidad. [[pend|Última actualización]]</p>
   </aside>
 </div></section>
 <section class="section-sm bg-soft"><div class="container stack"><h2 class="h3">Otras Unidades Fiscales</h2><div class="grid grid-3">${others}</div><a class="link-arrow" href="unidades-fiscales.html">Ver todas<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></section>
@@ -140,7 +137,7 @@ cpSync(join(ROOT, 'assets'), join(OUT, 'assets'), { recursive: true });
 
 const pages = readdirSync(join(SRC, 'pages')).filter((f) => f.endsWith('.html'));
 const cards = UFIS.map((u) => `<a class="card card-link ufi-card" href="ufi-${u.slug}.html" data-ufi data-k="${[u.nombre, u.corto, u.claves, u.investiga.join(' ')].join(' ').replace(/<[^>]+>/g, '').replace(/"/g, '')}"><span class="tag">${u.corto}</span><span class="h4">${u.resumen}</span><span class="small muted">${u.sedeCorta}</span><span class="tag-line"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Guardia 24 horas</span><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>`).join('\n');
-const cardEjecucion = `<div class="card ufi-card" data-ufi data-k="UFI de Ejecución Penal ejecucion pena condena carcel penitenciario libertad condicional"><span class="tag">UFI de Ejecución Penal</span><span class="h4">Control del cumplimiento de las penas</span><span class="small muted">Creada en 2026 (Resolución General FG N.° 37/2026). Reúne a las dos Fiscalías de Ejecución Penal.</span><span class="xsmall muted">Micrositio en preparación: falta el contenido de la Unidad.</span></div>`;
+const cardEjecucion = `<div class="card ufi-card" data-ufi data-k="UFI de Ejecución Penal ejecucion pena condena carcel penitenciario libertad condicional"><span class="tag">UFI de Ejecución Penal</span><span class="h4">Control del cumplimiento de las penas</span><span class="small muted">Creada en 2026 (Resolución General FG N.° 37/2026). Reúne a las dos Fiscalías de Ejecución Penal.</span><span class="small">Fiscalía N.° 1: Dr. Eusebio Nicolás Zapata<br>Fiscalía N.° 2: Dr. Carlos Eduardo Rodríguez</span></div>`;
 const tex = (t) => `<div class="news-img news-tex">${t}</div>`;
 const newsCards = NOTICIAS.map((n) => `<a class="news" data-news="${n.cat}" href="noticia-${n.slug}.html">${tex(n.unidad)}<div class="news-body"><span class="tag${n.cat === 'icono' ? ' tag-sand' : ''}">${n.etiqueta}</span><h2 class="news-t">${n.titulo}</h2><p class="small muted">${n.bajada}</p></div></a>`).join('\n');
 const newsHome = NOTICIAS.slice(0, 3).map((n) => `<a class="news" href="noticia-${n.slug}.html">${tex(n.unidad)}<div class="news-body"><span class="tag">${n.etiqueta}</span><h3 class="news-t">${n.titulo}</h3></div></a>`).join('\n');
@@ -157,7 +154,6 @@ for (const n of NOTICIAS) page(`noticia-${n.slug}.html`, { title: n.titulo, desc
 </div><div class="guarda" aria-hidden="true"></div></section>
 <section class="section"><div class="container narrow stack">
 ${n.cuerpo}
-<div class="notice"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><p class="small">En esta maqueta pública no figuran los nombres de las personas que menciona la nota original ni sus imágenes. El Ministerio define qué se publica en el sitio definitivo.</p></div>
 <a class="link-arrow" href="noticias.html">Volver a Novedades<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </div></section>
 </main>`);
